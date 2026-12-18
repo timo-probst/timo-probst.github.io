@@ -6,5 +6,5 @@ group: Elastoplastic Fracture
 ---
 <video 
   autoplay muted loop playsinline preload="none" style="aspect-ratio: 16 / 9;" class="lazy w-100 rounded-xl" 
-  data-src="{{ '/assets/videos/car_particles.mp4' | relative_url }}|video/mp4">
+  data-src="{{ '/assets/videos/car_particle.mp4' | relative_url }}|video/mp4">
 </video>
