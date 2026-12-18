@@ -6,7 +6,7 @@ pub:            "Computer Graphics Forum  (presented at Eurographics 2023)"
 pub_date:       "2023"
 abstract: >-
   Our contact handling including dry friction for rigid bodies enables the seamless integration of a fully-fledged rigid body simulator in SPH fluid simulations.
-cover:          /assets/images/covers/dry_friction.png
+cover:          /assets/images/covers/dry_friction.jpg
 authors:
 - Timo Probst
 - Matthias Teschner
