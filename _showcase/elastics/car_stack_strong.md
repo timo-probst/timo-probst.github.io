@@ -5,6 +5,6 @@ date: 2026-04-22 00:01:00 +0800
 group: Elastoplastic Fracture
 ---
 <video 
-  autoplay muted loop playsinline preload="none" style="aspect-ratio: 16 / 9;" class="lazy w-100 rounded-xl" 
+  autoplay muted loop playsinline preload="none" style="aspect-ratio: 96 / 46;" class="lazy w-100 rounded-xl" 
   data-src="{{ '/assets/videos/car_stack_strong.mp4' | relative_url }}|video/mp4">
 </video>
