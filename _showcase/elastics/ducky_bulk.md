@@ -1,7 +1,7 @@
 ---
 show: true
-width: 6
-date: 2026-04-9 00:01:00 +0800
+width: 12
+date: 2026-04-14 00:01:00 +0800
 group: Elastoplastic Fracture
 ---
 <video 
