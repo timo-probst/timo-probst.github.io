@@ -28,13 +28,26 @@ $(function () {
     // and unload once far away. Mobile devices can only hold a few at a time.
     const lazyVideos = document.querySelectorAll('video.lazy');
 
-    // created before the play observer, so that a video has its source before play() is called
+    // Phones and tablets (narrow screen, or touch as the main input) get the smaller
+    // files. Every showcase video needs a version in assets/videos/mobile/.
+    const useMobileVideos = window.matchMedia('(max-width: 767.98px), (hover: none) and (pointer: coarse)').matches;
+
+    function videoSource(video) {
+        const src = video.dataset.src.split('|')[0];
+        return useMobileVideos ? src.replace('/assets/videos/', '/assets/videos/mobile/') : src;
+    }
+
+    function loadVideo(video) {
+        if (video.hasAttribute('src')) return; // loading again would interrupt play()
+        video.src = videoSource(video);
+        video.load();
+    }
+
     const videoLoader = new IntersectionObserver(entries => entries.forEach(entry => {
         const video = entry.target;
-        if (entry.isIntersecting && !video.hasAttribute('src')) {
-            video.src = video.dataset.src.split('|')[0];
-            video.load();
-        } else if (!entry.isIntersecting && video.hasAttribute('src')) {
+        if (entry.isIntersecting) {
+            loadVideo(video);
+        } else if (video.hasAttribute('src')) {
             video.pause();
             video.removeAttribute('src');
             video.load(); // releases the decoder and buffers
@@ -43,6 +56,7 @@ $(function () {
 
     const videoPlayer = new IntersectionObserver(entries => entries.forEach(entry => {
         if (entry.isIntersecting) {
+            loadVideo(entry.target); // the two observers may fire in either order
             entry.target.play().catch(() => {}); // rejected if autoplay is blocked or loading is interrupted
         } else {
             entry.target.pause();
